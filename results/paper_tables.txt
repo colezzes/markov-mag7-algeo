@@ -1,0 +1,34 @@
+% Table I
+AAPL  & 1 & $0.0496$ & $0.0067$ & 0.050 & 3 & 0.326 & 0.302 & 0.372 & 0.536 \\
+MSFT  & 1 & $-0.0664$ & $-0.0096$ & 0.066 & 3 & 0.318 & 0.318 & 0.363 & 0.226 \\
+NVDA  & 1 & $0.0095+0.0295i$ & $0.0095-0.0295i$ & 0.031 & 2 & 0.397 & 0.139 & 0.464 & 0.656 \\
+GOOGL & 1 & $0.0437$ & $-0.0397$ & 0.044 & 3 & 0.337 & 0.255 & 0.409 & 0.276 \\
+AMZN  & 1 & $0.0358$ & $-0.0132$ & 0.036 & 3 & 0.371 & 0.239 & 0.389 & 0.464 \\
+META  & 1 & $-0.0409$ & $0.0034$ & 0.041 & 3 & 0.370 & 0.221 & 0.409 & 0.574 \\
+TSLA  & 1 & $0.0079+0.0226i$ & $0.0079-0.0226i$ & 0.024 & 2 & 0.418 & 0.147 & 0.435 & 0.545 \\
+% Table II
+AAPL  & 33.8 & 33.8 & 36.8 & 0.665 & 0.665 \\
+MSFT  & 32.9 & 35.9 & 38.1 & 0.668 & 0.664 \\
+NVDA  & 42.4 & 42.4 & 42.4 & 0.614 & 0.615 \\
+GOOGL & 37.7 & 35.5 & 37.7 & 0.657 & 0.656 \\
+AMZN  & 38.5 & 37.2 & 38.5 & 0.644 & 0.645 \\
+META  & 37.2 & 36.8 & 37.2 & 0.659 & 0.655 \\
+TSLA  & 45.9 & 40.7 & 40.7 & 0.618 & 0.620 \\
+Mean  & 38.3 & 37.5 & 38.8 & 0.646 & 0.646 \\
+% Table III
+AAPL  & 33.8 & 31.6 & 31.6 & 0.111 \\
+MSFT  & 32.9 & 22.9 & 22.5 & 0.095 \\
+NVDA  & 42.4 & 19.0 & 19.0 & 0.049 \\
+GOOGL & 37.7 & 26.4 & 27.3 & 0.047 \\
+AMZN  & 38.5 & 22.5 & 22.5 & 0.068 \\
+META  & 37.2 & 20.8 & 19.0 & 0.053 \\
+TSLA  & 45.9 & 26.4 & 24.2 & 0.049 \\
+Mean  & 38.3 & 24.2 & 23.7 & -- \\
+% other numbers used in the text
+% AAPL: train std 1.76%, days where Markov != majority: 73, Markov right 25, majority right 32, test freq D/F/U [0.316 0.316 0.368], train freq [0.326 0.301 0.372], acc 5d 37.4 10d 38.3
+% MSFT: train std 1.62%, days where Markov != majority: 88, Markov right 23, majority right 35, test freq D/F/U [0.394 0.225 0.381], train freq [0.318 0.319 0.363], acc 5d 37.9 10d 38.7
+% NVDA: train std 3.29%, days where Markov != majority: 0, Markov right 0, majority right 0, test freq D/F/U [0.433 0.143 0.424], train freq [0.396 0.139 0.465], acc 5d 42.3 10d 43.2
+% GOOGL: train std 1.96%, days where Markov != majority: 0, Markov right 0, majority right 0, test freq D/F/U [0.39  0.234 0.377], train freq [0.337 0.254 0.409], acc 5d 37.4 10d 36.5
+% AMZN: train std 2.21%, days where Markov != majority: 0, Markov right 0, majority right 0, test freq D/F/U [0.407 0.208 0.385], train freq [0.371 0.239 0.39 ], acc 5d 38.3 10d 38.7
+% META: train std 2.73%, days where Markov != majority: 0, Markov right 0, majority right 0, test freq D/F/U [0.39  0.238 0.372], train freq [0.369 0.221 0.41 ], acc 5d 37.4 10d 37.8
+% TSLA: train std 3.83%, days where Markov != majority: 35, Markov right 21, majority right 9, test freq D/F/U [0.437 0.156 0.407], train freq [0.418 0.147 0.435], acc 5d 41.0 10d 40.5

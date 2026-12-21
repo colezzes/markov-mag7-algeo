@@ -1,0 +1,167 @@
+===== AAPL =====
+training transitions: 1253, test transitions: 231
+
+Transition counts C
+        Down  Flat    Up
+Down     147   116   146
+Flat     116   119   142
+Up       146   143   178
+
+Transition matrix P
+        Down  Flat    Up
+Down   0.359 0.284 0.357
+Flat   0.308 0.316 0.377
+Up     0.313 0.306 0.381
+
+Eigenvalues: 1.0000, 0.0496, 0.0067
+Q (right eigenvectors as columns):
+[[ 0.5774+0.j  0.8159+0.j -0.109 +0.j]
+ [ 0.5774+0.j -0.4734+0.j -0.723 +0.j]
+ [ 0.5774+0.j -0.332 +0.j  0.6822+0.j]]
+max |QDQ^-1 - P| = 1.11e-16
+Steady state pi: Down=0.3264, Flat=0.3017, Up=0.3719
+max |pi - row of P^200| = 1.67e-16
+
+===== MSFT =====
+training transitions: 1253, test transitions: 231
+
+Transition counts C
+        Down  Flat    Up
+Down     124   127   147
+Flat     127   114   159
+Up       148   158   149
+
+Transition matrix P
+        Down  Flat    Up
+Down   0.312 0.319 0.369
+Flat   0.318 0.285 0.398
+Up     0.325 0.347 0.327
+
+Eigenvalues: 1.0000, -0.0664, -0.0096
+Q (right eigenvectors as columns):
+[[ 0.5774+0.j -0.0646+0.j  0.8249+0.j]
+ [ 0.5774+0.j -0.7215+0.j -0.4744+0.j]
+ [ 0.5774+0.j  0.6894+0.j -0.3073+0.j]]
+max |QDQ^-1 - P| = 2.78e-16
+Steady state pi: Down=0.3184, Flat=0.3185, Up=0.3631
+max |pi - row of P^200| = 3.21e-14
+
+===== NVDA =====
+training transitions: 1253, test transitions: 231
+
+Transition counts C
+        Down  Flat    Up
+Down     199    62   235
+Flat      74    26    74
+Up       224    86   273
+
+Transition matrix P
+        Down  Flat    Up
+Down   0.401 0.125 0.474
+Flat   0.425 0.149 0.425
+Up     0.384 0.148 0.468
+
+Eigenvalues: 1.0000, 0.0095+0.0295i, 0.0095-0.0295i
+Q (right eigenvectors as columns):
+[[-0.5774+0.j     -0.1719+0.3943j -0.1719-0.3943j]
+ [-0.5774+0.j      0.8314+0.j      0.8314-0.j    ]
+ [-0.5774+0.j     -0.1017-0.3368j -0.1017+0.3368j]]
+max |QDQ^-1 - P| = 2.78e-16
+Steady state pi: Down=0.3967, Flat=0.1388, Up=0.4645
+max |pi - row of P^200| = 2.05e-14
+
+===== GOOGL =====
+training transitions: 1253, test transitions: 231
+
+Transition counts C
+        Down  Flat    Up
+Down     154   102   166
+Flat      96    78   144
+Up       172   139   202
+
+Transition matrix P
+        Down  Flat    Up
+Down   0.365 0.242 0.393
+Flat   0.302 0.245 0.453
+Up     0.335 0.271 0.394
+
+Eigenvalues: 1.0000, 0.0437, -0.0397
+Q (right eigenvectors as columns):
+[[ 0.5774+0.j  0.7337+0.j -0.0346+0.j]
+ [ 0.5774+0.j -0.6494+0.j -0.8352+0.j]
+ [ 0.5774+0.j -0.2001+0.j  0.5488+0.j]]
+max |QDQ^-1 - P| = 6.11e-16
+Steady state pi: Down=0.3368, Flat=0.2546, Up=0.4087
+max |pi - row of P^200| = 3.68e-14
+
+===== AMZN =====
+training transitions: 1253, test transitions: 231
+
+Transition counts C
+        Down  Flat    Up
+Down     182    98   184
+Flat     107    75   118
+Up       176   127   186
+
+Transition matrix P
+        Down  Flat    Up
+Down   0.392 0.211 0.397
+Flat   0.357 0.250 0.393
+Up     0.360 0.260 0.380
+
+Eigenvalues: 1.0000, 0.0358, -0.0132
+Q (right eigenvectors as columns):
+[[ 0.5774+0.j  0.7594+0.j -0.5071+0.j]
+ [ 0.5774+0.j -0.5002+0.j -0.4295+0.j]
+ [ 0.5774+0.j -0.4162+0.j  0.7472+0.j]]
+max |QDQ^-1 - P| = 3.33e-16
+Steady state pi: Down=0.3711, Flat=0.2394, Up=0.3895
+max |pi - row of P^200| = 5.17e-14
+
+===== META =====
+training transitions: 1253, test transitions: 231
+
+Transition counts C
+        Down  Flat    Up
+Down     170    95   197
+Flat     101    58   118
+Up       192   124   198
+
+Transition matrix P
+        Down  Flat    Up
+Down   0.368 0.206 0.426
+Flat   0.365 0.209 0.426
+Up     0.374 0.241 0.385
+
+Eigenvalues: 1.0000, -0.0409, 0.0034
+Q (right eigenvectors as columns):
+[[-0.5774+0.j -0.5   +0.j -0.7274+0.j]
+ [-0.5774+0.j -0.4887+0.j  0.6003+0.j]
+ [-0.5774+0.j  0.715 +0.j  0.3324+0.j]]
+max |QDQ^-1 - P| = 2.22e-16
+Steady state pi: Down=0.3695, Flat=0.2210, Up=0.4094
+max |pi - row of P^200| = 1.67e-16
+
+===== TSLA =====
+training transitions: 1253, test transitions: 231
+
+Transition counts C
+        Down  Flat    Up
+Down     218    68   237
+Flat      80    31    73
+Up       226    85   235
+
+Transition matrix P
+        Down  Flat    Up
+Down   0.417 0.130 0.453
+Flat   0.435 0.168 0.397
+Up     0.414 0.156 0.430
+
+Eigenvalues: 1.0000, 0.0079+0.0226i, 0.0079-0.0226i
+Q (right eigenvectors as columns):
+[[-0.5774+0.j      0.3937-0.3332j  0.3937+0.3332j]
+ [-0.5774+0.j     -0.7865+0.j     -0.7865-0.j    ]
+ [-0.5774+0.j     -0.113 +0.3204j -0.113 -0.3204j]]
+max |QDQ^-1 - P| = 2.55e-16
+Steady state pi: Down=0.4182, Flat=0.1468, Up=0.4350
+max |pi - row of P^200| = 1.93e-14

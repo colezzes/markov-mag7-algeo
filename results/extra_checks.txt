@@ -1,0 +1,27 @@
+3 states AAPL: |lambda_2| = 0.050, shuffled median = 0.035
+3 states MSFT: |lambda_2| = 0.066, shuffled median = 0.037
+3 states NVDA: |lambda_2| = 0.031, shuffled median = 0.037
+3 states GOOGL: |lambda_2| = 0.044, shuffled median = 0.035
+3 states AMZN: |lambda_2| = 0.036, shuffled median = 0.036
+3 states META: |lambda_2| = 0.041, shuffled median = 0.036
+3 states TSLA: |lambda_2| = 0.024, shuffled median = 0.036
+3 states: mean shuffled median = 0.036
+5 states AAPL: |lambda_2| = 0.111, shuffled median = 0.055
+5 states MSFT: |lambda_2| = 0.095, shuffled median = 0.055
+5 states NVDA: |lambda_2| = 0.049, shuffled median = 0.058
+5 states GOOGL: |lambda_2| = 0.047, shuffled median = 0.056
+5 states AMZN: |lambda_2| = 0.068, shuffled median = 0.057
+5 states META: |lambda_2| = 0.053, shuffled median = 0.054
+5 states TSLA: |lambda_2| = 0.049, shuffled median = 0.055
+5 states: mean shuffled median = 0.056
+standard error of accuracy (n=231, p=0.383): 3.2 points
+McNemar AAPL: Markov right 25, majority right 32, p = 0.427
+McNemar MSFT: Markov right 23, majority right 35, p = 0.148
+McNemar TSLA: Markov right 21, majority right 9, p = 0.043
+AAPL: 2021-2025 change +116%, 2022 change -26%
+MSFT: 2021-2025 change +132%, 2022 change -28%
+NVDA: 2021-2025 change +1326%, 2022 change -50%
+GOOGL: 2021-2025 change +265%, 2022 change -39%
+AMZN: 2021-2025 change +45%, 2022 change -50%
+META: 2021-2025 change +147%, 2022 change -64%
+TSLA: 2021-2025 change +85%, 2022 change -65%

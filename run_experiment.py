@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from scipy.stats import chi2_contingency
+from scipy.stats import chi2_contingency, binomtest
 
 import markov as mk
 
@@ -207,6 +207,7 @@ def write_tables(res3, res5):
             "random_5state": round(1 / 5, 4),
             "majority_5state": round(r5["acc_majority"], 4),
             "|lambda_2|_5state": round(r5["lam2"], 4),
+            "chi2_p_5state": round(r5["chi2_p"], 4),
         })
     pd.DataFrame(rows).to_csv(RESULTS / "compare_3_vs_5_state.csv", index=False)
 
@@ -235,9 +236,9 @@ def write_paper_tables(res3, res5):
     out.append("% Table III")
     for r3, r5 in zip(res3, res5):
         out.append(f"{r3['ticker']:<5} & {r3['acc_markov']*100:.1f} & {r5['acc_markov']*100:.1f} & "
-                   f"{r5['acc_majority']*100:.1f} & {r5['lam2']:.3f} \\\\")
+                   f"{r5['acc_majority']*100:.1f} & {r5['lam2']:.3f} & {r5['chi2_p']:.3f} \\\\")
     out.append(f"Mean  & {np.mean([r['acc_markov'] for r in res3])*100:.1f} & {np.mean([r['acc_markov'] for r in res5])*100:.1f} & "
-               f"{np.mean([r['acc_majority'] for r in res5])*100:.1f} & -- \\\\")
+               f"{np.mean([r['acc_majority'] for r in res5])*100:.1f} & -- & -- \\\\")
 
     out.append("% other numbers used in the text")
     for r in res3:
@@ -248,6 +249,49 @@ def write_paper_tables(res3, res5):
                    f"test freq D/F/U {np.round(r['test_freq'], 3)}, train freq {np.round(r['train_freq'], 3)}, "
                    f"acc 5d {r['n_step'][5]*100:.1f} 10d {r['n_step'][10]*100:.1f}")
     (RESULTS / "paper_tables.txt").write_text("\n".join(out) + "\n")
+
+
+def write_extra_checks(df, res3, res5):
+    """Supporting numbers quoted in the discussion section."""
+    rng = np.random.default_rng(0)
+    lines = []
+
+    # |lambda_2| of shuffled training sequences: what estimation noise alone gives
+    for label, res, thr in (("3 states", res3, THRESH_3), ("5 states", res5, THRESH_5)):
+        meds = []
+        for r in res:
+            p = df[r["ticker"]].to_numpy()
+            train, *_ = split_states(df["date"].to_numpy(), p, thr)
+            k = len(thr) + 1
+            null = [np.sort(np.abs(np.linalg.eigvals(mk.transition_matrix(rng.permutation(train), k)[0])))[-2]
+                    for _ in range(300)]
+            meds.append(np.median(null))
+            lines.append(f"{label} {r['ticker']}: |lambda_2| = {r['lam2']:.3f}, shuffled median = {np.median(null):.3f}")
+        lines.append(f"{label}: mean shuffled median = {np.mean(meds):.3f}")
+
+    # standard error of an accuracy near the observed level
+    n = res3[0]["n_test"]
+    acc = np.mean([r["acc_markov"] for r in res3])
+    lines.append(f"standard error of accuracy (n={n}, p={acc:.3f}): {np.sqrt(acc * (1 - acc) / n) * 100:.1f} points")
+
+    # exact McNemar test, Markov vs majority, on days where they disagree
+    for r in res3:
+        diff = r["pred"] != r["majority"]
+        b = int(np.sum(r["pred"][diff] == r["next"][diff]))
+        c = int(np.sum(r["next"][diff] == r["majority"]))
+        if b + c:
+            lines.append(f"McNemar {r['ticker']}: Markov right {b}, majority right {c}, p = {binomtest(c, b + c, 0.5).pvalue:.3f}")
+
+    # price change over the training period and during 2022
+    for tkr in TICKERS:
+        s = df.set_index("date")[tkr]
+        train = s[s.index < pd.Timestamp(TEST_START)]
+        end21 = s[s.index.year == 2021].iloc[-1]
+        end22 = s[s.index.year == 2022].iloc[-1]
+        lines.append(f"{tkr}: 2021-2025 change {(train.iloc[-1] / train.iloc[0] - 1) * 100:+.0f}%, "
+                     f"2022 change {(end22 / end21 - 1) * 100:+.0f}%")
+
+    (RESULTS / "extra_checks.txt").write_text("\n".join(lines) + "\n")
 
 
 def style_axes(ax):
@@ -273,7 +317,7 @@ def plot_heatmaps(res3):
         for i in range(3):
             for j in range(3):
                 color = "white" if P[i, j] > 0.38 else INK
-                ax.text(j, i, f"{P[i, j]:.2f}", ha="center", va="center", fontsize=10, color=color)
+                ax.text(j, i, f"{P[i, j]:.3f}", ha="center", va="center", fontsize=9, color=color)
         ax.set_title(r["ticker"], fontsize=11, color=INK)
         ax.set_xticks(range(3), short)
         ax.set_yticks(range(3), short)
@@ -387,6 +431,7 @@ def main():
 
     write_tables(res3, res5)
     write_paper_tables(res3, res5)
+    write_extra_checks(df, res3, res5)
     FIGURES.mkdir(exist_ok=True)
     plot_heatmaps(res3)
     plot_convergence(res3)
